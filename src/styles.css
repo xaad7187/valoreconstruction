@@ -1,0 +1,162 @@
+@import 'tailwindcss' source('../');
+
+@theme {
+  --font-display: 'Instrument Serif', 'Times New Roman', serif;
+  --font-sans: 'Archivo', ui-sans-serif, sans-serif;
+
+  --color-ink: #1d1b18;
+  --color-ink-soft: #2b2824;
+  --color-stone: #f4efe7;
+  --color-sand: #e7decf;
+  --color-clay: #d6c8b3;
+  --color-concrete: #8b857b;
+  --color-brick: #a4472b;
+  --color-brick-deep: #7f3520;
+  --color-brass: #b9965e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--color-stone);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-brick);
+  color: var(--color-stone);
+}
+
+/* Paper grain, fixed so it never repaints while scrolling */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.eyebrow {
+  @apply font-sans text-[0.7rem] font-semibold uppercase tracking-[0.28em];
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}
+
+/* Blueprint grid used on dark sections */
+.blueprint {
+  background-image:
+    linear-gradient(rgb(244 239 231 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(244 239 231 / 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Jaali lattice motif */
+.jaali {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M22 2 L42 22 L22 42 L2 22 Z' fill='none' stroke='%23a4472b' stroke-width='1.2'/%3E%3Ccircle cx='22' cy='22' r='4' fill='none' stroke='%23a4472b' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size: 44px 44px;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-3 rounded-full px-7 py-3.5 text-sm font-semibold tracking-wide transition duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brick disabled:cursor-wait;
+}
+.btn-brick {
+  @apply btn bg-brick text-stone hover:bg-brick-deep active:scale-[0.98];
+}
+.btn-ghost-light {
+  @apply btn border border-stone/40 text-stone hover:border-stone hover:bg-stone/10 active:scale-[0.98];
+}
+.btn-ink {
+  @apply btn bg-ink text-stone hover:bg-brick active:scale-[0.98];
+}
+
+.field-label {
+  @apply mb-2 block text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-concrete;
+}
+.field {
+  @apply w-full border-0 border-b border-ink/25 bg-transparent px-0 py-3 text-base text-ink transition-colors placeholder:text-concrete/70 focus:border-brick focus:outline-none focus:ring-0 aria-invalid:border-brick;
+}
+select.field {
+  @apply cursor-pointer appearance-none pr-8;
+  background-repeat: no-repeat;
+  background-size: 12px;
+  background-position: right 4px center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%231d1b18' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+
+/* Load + scroll reveal. Content stays visible without JS. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes slow-zoom {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.slow-zoom {
+  animation: slow-zoom 2.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .rise,
+  .slow-zoom,
+  .marquee {
+    animation: none;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
