@@ -1,6 +1,7 @@
 import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 import { site } from '../data/site'
 import { NotFoundPage } from '../components/NotFoundPage'
+import { ogImage } from '../lib/seo'
 
 import '../styles.css'
 
@@ -33,13 +34,15 @@ export const Route = createRootRoute({
         property: 'og:description',
         content: siteDescription,
       },
+      { property: 'og:site_name', content: siteName },
+      { property: 'og:locale', content: 'en_PK' },
       {
         property: 'og:type',
         content: 'website',
       },
       {
         property: 'og:image',
-        content: '/.netlify/images?url=/img/hero.png&w=1200&fm=jpg',
+        content: ogImage('/img/hero.png'),
       },
       {
         name: 'twitter:card',

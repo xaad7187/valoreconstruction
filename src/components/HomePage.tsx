@@ -40,7 +40,7 @@ export function HomePage() {
             src={cdn('/img/hero.png', 1600)}
             srcSet={srcSet('/img/hero.png', [800, 1200, 1600, 2000])}
             sizes="100vw"
-            alt=""
+            alt="Contemporary three-storey house at dusk with a red brick lattice wall, white plaster volumes and glowing windows"
             fetchPriority="high"
             className="slow-zoom absolute inset-0 -z-20 h-full w-full object-cover object-[70%_center]"
           />
@@ -48,12 +48,12 @@ export function HomePage() {
           <div className="absolute inset-x-0 bottom-0 -z-10 h-1/3 bg-gradient-to-t from-ink/80 to-transparent" />
 
           <div className="mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-center px-5 pb-16 pt-36 sm:px-8">
-            <p className="eyebrow rise text-brass" style={{ animationDelay: '150ms' }}>
-              {site.tagline}
-            </p>
-            <h1 className="display rise mt-7 max-w-4xl text-[clamp(3.4rem,9vw,8.5rem)]" style={{ animationDelay: '300ms' }}>
-              Built in brick, steel <em className="text-clay">&amp; good faith.</em>
+            <h1 className="eyebrow rise max-w-3xl text-brass" style={{ animationDelay: '150ms' }}>
+              Construction company in Lahore for grey structure &amp; turnkey homes
             </h1>
+            <p className="display rise mt-7 max-w-4xl text-[clamp(3.4rem,9vw,8.5rem)]" style={{ animationDelay: '300ms' }}>
+              Built in brick, steel <em className="text-clay">&amp; good faith.</em>
+            </p>
             <p className="rise mt-8 max-w-xl text-lg leading-relaxed text-stone/80" style={{ animationDelay: '480ms' }}>
               {site.description}
             </p>
@@ -75,7 +75,7 @@ export function HomePage() {
               style={{ animationDelay: '900ms' }}
             >
               <span>
-                <span className="eyebrow block text-[0.6rem] text-stone/55">Featured project</span>
+                <span className="eyebrow block text-[0.75rem] text-stone/55">Featured project</span>
                 <span className="display mt-1 block text-2xl">{featured.name}</span>
                 <span className="text-stone/60">{featured.location}</span>
               </span>
@@ -132,7 +132,7 @@ export function HomePage() {
                 <span className="absolute -left-1 bottom-0 h-px w-3 bg-ink/40" />
               </div>
               <figcaption className="absolute -bottom-6 right-4 bg-stone px-5 py-4 text-sm shadow-[0_20px_40px_-20px_rgb(29_27_24/0.4)] sm:right-8">
-                <span className="eyebrow block text-[0.6rem] text-brick">On site · Week 14</span>
+                <span className="eyebrow block text-[0.75rem] text-brick">On site · Week 14</span>
                 <span className="mt-1 block">Grey structure, third-floor slab shuttering</span>
               </figcaption>
             </figure>
@@ -246,7 +246,7 @@ export function HomePage() {
                         loading="lazy"
                         className={`${aspect} w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]`}
                       />
-                      <span className="eyebrow absolute left-4 top-4 bg-stone/90 px-3 py-1.5 text-[0.6rem] text-ink">
+                      <span className="eyebrow absolute left-4 top-4 bg-stone/90 px-3 py-1.5 text-[0.75rem] text-ink">
                         {project.category}
                       </span>
                     </div>
@@ -332,19 +332,19 @@ export function HomePage() {
                 </p>
                 <ul className="mt-12 space-y-6">
                   <li>
-                    <p className="eyebrow text-[0.6rem] text-stone/45">Call</p>
+                    <p className="eyebrow text-[0.75rem] text-stone/45">Call</p>
                     <a href={site.contact.phoneHref} className="display mt-1 block text-3xl tabular-nums hover:text-clay">
                       {site.contact.phoneDisplay}
                     </a>
                   </li>
                   <li>
-                    <p className="eyebrow text-[0.6rem] text-stone/45">Email</p>
-                    <a href={`mailto:${site.contact.email}`} className="mt-1 block text-lg hover:text-clay">
+                    <p className="eyebrow text-[0.75rem] text-stone/45">Email</p>
+                    <a href={`mailto:${site.contact.email}`} className="mt-1 block py-2 text-lg hover:text-clay">
                       {site.contact.email}
                     </a>
                   </li>
                   <li>
-                    <p className="eyebrow text-[0.6rem] text-stone/45">Office</p>
+                    <p className="eyebrow text-[0.75rem] text-stone/45">Office</p>
                     <p className="mt-1 text-lg">{site.contact.address}</p>
                     <p className="text-sm text-stone/55">{site.contact.hours}</p>
                   </li>

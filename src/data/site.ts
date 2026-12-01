@@ -4,6 +4,8 @@
  * them with Valoré Construction's real details before going live.
  */
 export const site = {
+  /** Canonical origin, used for canonical tags, Open Graph and structured data. */
+  origin: 'https://www.valoreconstruction.org',
   name: 'Valoré Construction',
   shortName: 'Valoré',
   tagline: 'Design-build contractors · Lahore',

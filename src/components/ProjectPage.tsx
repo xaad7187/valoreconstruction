@@ -55,7 +55,7 @@ export function ProjectPage({ project }: { project: Project }) {
           <dl className="mx-auto grid max-w-[1400px] grid-cols-2 px-5 sm:px-8 md:grid-cols-5">
             {facts.map(([label, value], i) => (
               <div key={label} className={`border-ink/15 py-7 ${i > 0 ? 'md:border-l md:pl-8' : ''} ${i % 2 === 1 ? 'border-l pl-6 md:pl-8' : ''}`}>
-                <dt className="eyebrow text-[0.6rem] text-concrete">{label}</dt>
+                <dt className="eyebrow text-[0.75rem] text-concrete">{label}</dt>
                 <dd className="display mt-2 text-2xl">{value}</dd>
               </div>
             ))}

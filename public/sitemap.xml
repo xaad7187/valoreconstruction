@@ -2,27 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.valoreconstruction.org/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://www.valoreconstruction.org/projects/dha-phase-6-residence</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://www.valoreconstruction.org/projects/gulberg-office-plaza</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://www.valoreconstruction.org/projects/bedian-road-farmhouse</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://www.valoreconstruction.org/projects/dha-phase-8-villa</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-01</lastmod>
   </url>
 </urlset>

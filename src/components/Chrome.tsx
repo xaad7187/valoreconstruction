@@ -27,7 +27,7 @@ export function Wordmark({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
       <LogoMark className="h-9 w-9 text-brick" />
       <span className="flex flex-col leading-none">
         <span className="display text-[1.7rem]">{site.shortName}</span>
-        <span className="eyebrow mt-1 text-[0.55rem] tracking-[0.42em] opacity-70">
+        <span className="eyebrow mt-1 text-[0.75rem] tracking-[0.42em] opacity-70">
           Construction
         </span>
       </span>
@@ -168,7 +168,7 @@ export function WhatsAppButton() {
 }
 
 export function SiteFooter() {
-  const year = 2026
+  const year = new Date().getFullYear()
   return (
     <footer className="relative overflow-hidden bg-ink text-stone">
       <div className="mx-auto max-w-[1400px] px-5 pb-10 pt-20 sm:px-8">
@@ -188,12 +188,12 @@ export function SiteFooter() {
             <p className="eyebrow text-brass">Talk to us</p>
             <ul className="mt-4 space-y-2 text-stone/80">
               <li>
-                <a className="hover:text-stone" href={site.contact.phoneHref}>
+                <a className="inline-block py-2.5 hover:text-stone" href={site.contact.phoneHref}>
                   {site.contact.phoneDisplay}
                 </a>
               </li>
               <li>
-                <a className="hover:text-stone" href={`mailto:${site.contact.email}`}>
+                <a className="inline-block py-2.5 hover:text-stone" href={`mailto:${site.contact.email}`}>
                   {site.contact.email}
                 </a>
               </li>
@@ -217,7 +217,7 @@ export function SiteFooter() {
           Valoré
         </p>
         <div className="mt-6 flex flex-col justify-between gap-3 border-t border-stone/10 pt-6 text-xs text-stone/45 sm:flex-row">
-          <p>
+          <p suppressHydrationWarning>
             © {year} {site.name}, Lahore. All rights reserved.
           </p>
           <p>Serving {site.areas.slice(0, 6).join(' · ')} and beyond.</p>

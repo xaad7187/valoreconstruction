@@ -1,7 +1,14 @@
 import { createFileRoute, notFound } from '@tanstack/react-router'
 import { findProject } from '../../data/projects'
-import { site } from '../../data/site'
 import { ProjectPage } from '../../components/ProjectPage'
+import {
+  absUrl,
+  breadcrumbSchema,
+  jsonLd,
+  ogImage,
+  projectDescription,
+  projectTitle,
+} from '../../lib/seo'
 
 export const Route = createFileRoute('/projects/$projectId')({
   loader: ({ params }) => {
@@ -13,12 +20,16 @@ export const Route = createFileRoute('/projects/$projectId')({
     loaderData
       ? {
           meta: [
-            { title: `${loaderData.name}, ${loaderData.location} | ${site.name}` },
-            { name: 'description', content: loaderData.summary },
-            { property: 'og:title', content: `${loaderData.name} | ${site.name}` },
-            { property: 'og:description', content: loaderData.summary },
-            { property: 'og:image', content: `/.netlify/images?url=${loaderData.image}&w=1200&fm=jpg` },
+            { title: projectTitle(loaderData) },
+            { name: 'description', content: projectDescription(loaderData) },
+            { property: 'og:title', content: projectTitle(loaderData) },
+            { property: 'og:description', content: projectDescription(loaderData) },
+            { property: 'og:type', content: 'article' },
+            { property: 'og:url', content: absUrl(`/projects/${loaderData.slug}`) },
+            { property: 'og:image', content: ogImage(loaderData.image) },
           ],
+          links: [{ rel: 'canonical', href: absUrl(`/projects/${loaderData.slug}`) }],
+          scripts: [jsonLd(breadcrumbSchema(loaderData))],
         }
       : {},
   component: ProjectRoute,
