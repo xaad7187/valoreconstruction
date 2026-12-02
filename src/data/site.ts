@@ -15,7 +15,7 @@ export const site = {
     phoneDisplay: '+92 313 4437121',
     phoneHref: 'tel:+923134437121',
     whatsappHref: 'https://wa.me/923134437121',
-    email: 'info@valoreconstruction.pk',
+    email: 'valoreconstruction@hotmail.com',
     address: '33 Nishter Commercial, Main Blvd, Sector E, Bahria Town, Lahore',
     hours: 'Monday – Saturday, 9:30 am – 6:30 pm',
   },
