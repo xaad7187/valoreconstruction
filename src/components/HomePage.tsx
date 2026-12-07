@@ -75,7 +75,7 @@ export function HomePage() {
               style={{ animationDelay: '900ms' }}
             >
               <span>
-                <span className="eyebrow block text-[0.75rem] text-stone/55">Featured project</span>
+                <span className="eyebrow block text-[0.75rem] text-stone/55">Design concept</span>
                 <span className="display mt-1 block text-2xl">{featured.name}</span>
                 <span className="text-stone/60">{featured.location}</span>
               </span>
@@ -132,7 +132,7 @@ export function HomePage() {
                 <span className="absolute -left-1 bottom-0 h-px w-3 bg-ink/40" />
               </div>
               <figcaption className="absolute -bottom-6 right-4 bg-stone px-5 py-4 text-sm shadow-[0_20px_40px_-20px_rgb(29_27_24/0.4)] sm:right-8">
-                <span className="eyebrow block text-[0.75rem] text-brick">On site · Week 14</span>
+                <span className="eyebrow block text-[0.75rem] text-brick">Our process · Grey structure</span>
                 <span className="mt-1 block">Grey structure, third-floor slab shuttering</span>
               </figcaption>
             </figure>
@@ -209,14 +209,15 @@ export function HomePage() {
         <section id="work" aria-labelledby="work-heading" className="scroll-mt-20 mx-auto max-w-[1400px] px-5 py-24 sm:px-8 lg:py-36">
           <div className="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
-              <SectionLabel index="03">Selected work</SectionLabel>
+              <SectionLabel index="03">Design concepts</SectionLabel>
               <h2 id="work-heading" className="display mt-6 text-[clamp(2.6rem,5vw,4.8rem)]">
                 Houses, plazas &amp; <em className="text-brick">farmhouses.</em>
               </h2>
             </div>
             <p className="max-w-sm text-ink/65">
-              A cross-section of recent projects in Lahore — open any of them for
-              specifications, timelines and the decisions behind the build.
+              Valoré is a new company, building its first projects. These are
+              design concepts that show how we plan and detail a build. Your
+              project could be our first featured completed build.
             </p>
           </div>
 
@@ -254,7 +255,7 @@ export function HomePage() {
                       <div>
                         <h3 className="display text-3xl transition-colors group-hover:text-brick lg:text-4xl">{project.name}</h3>
                         <p className="mt-1 text-sm text-ink/60">
-                          {project.location} · {project.plot} · {project.year}
+                          {project.location} · {project.plot} · Concept
                         </p>
                       </div>
                       <span aria-hidden="true" className="mt-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink/20 transition group-hover:border-brick group-hover:bg-brick group-hover:text-stone">

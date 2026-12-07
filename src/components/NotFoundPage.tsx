@@ -17,7 +17,7 @@ export function NotFoundPage() {
           Back to home
         </Link>
         <Link to="/" hash="work" className="btn-ghost-light">
-          See our projects
+          See our design concepts
         </Link>
       </div>
     </main>

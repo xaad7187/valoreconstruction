@@ -22,7 +22,7 @@ export function jsonLd(data: unknown) {
   return { type: 'application/ld+json', children: JSON.stringify(data) }
 }
 
-/** GeneralContractor block. Add geo coordinates, logo, sameAs and email once verified. */
+/** GeneralContractor block. Add geo coordinates, logo and sameAs links once verified. */
 export function businessSchema() {
   return {
     '@context': 'https://schema.org',
@@ -34,6 +34,7 @@ export function businessSchema() {
     description: site.description,
     image: ogImage('/img/hero.png'),
     telephone: '+923134437121',
+    email: site.contact.email,
     priceRange: 'PKR',
     address: {
       '@type': 'PostalAddress',
@@ -60,7 +61,7 @@ export function breadcrumbSchema(project: Project) {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: absUrl('/') },
-      { '@type': 'ListItem', position: 2, name: 'Projects', item: absUrl('/#work') },
+      { '@type': 'ListItem', position: 2, name: 'Design concepts', item: absUrl('/#work') },
       {
         '@type': 'ListItem',
         position: 3,
@@ -77,7 +78,7 @@ export function projectTitle(p: Project) {
 
 export function projectDescription(p: Project) {
   return clip(
-    `${p.category} in ${p.location}: ${p.plot} plot, ${p.coveredArea} covered area, built in ${p.duration}. ${p.summary}`,
+    `${p.category} in ${p.location}: ${p.plot} plot, ${p.coveredArea} covered area, estimated build ${p.duration}. ${p.summary}`,
     158,
   )
 }

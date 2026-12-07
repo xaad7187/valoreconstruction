@@ -51,6 +51,9 @@ export const Route = createRootRoute({
       { name: 'theme-color', content: '#1d1b18' },
     ],
     links: [
+      { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
+      { rel: 'icon', type: 'image/png', href: '/favicon-96.png', sizes: '96x96' },
+      { rel: 'icon', type: 'image/png', href: '/favicon-192.png', sizes: '192x192' },
       { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
       { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },

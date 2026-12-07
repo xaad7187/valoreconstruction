@@ -121,7 +121,7 @@ export const process = [
   {
     title: 'Handover',
     detail:
-      'Snag list, final walk-through, as-built drawings and a written structural warranty.',
+      'Snag list, final walk-through, as-built drawings and written warranty terms.',
   },
 ]
 

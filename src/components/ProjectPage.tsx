@@ -17,8 +17,8 @@ export function ProjectPage({ project }: { project: Project }) {
     ['Location', project.location],
     ['Plot', project.plot],
     ['Covered area', project.coveredArea],
-    ['Build time', project.duration],
-    ['Completed', project.year],
+    ['Est. build time', project.duration],
+    ['Status', 'Design concept'],
   ]
 
   return (
@@ -37,7 +37,7 @@ export function ProjectPage({ project }: { project: Project }) {
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/40 to-ink/30" />
           <div className="mx-auto w-full max-w-[1400px] px-5 pb-16 pt-40 sm:px-8">
             <Link to="/" hash="work" className="rise eyebrow inline-flex items-center gap-3 text-stone/70 hover:text-stone">
-              <span aria-hidden="true">←</span> All projects
+              <span aria-hidden="true">←</span> All concepts
             </Link>
             <p className="eyebrow rise mt-10 text-brass" style={{ animationDelay: '150ms' }}>
               {project.category}
@@ -64,7 +64,7 @@ export function ProjectPage({ project }: { project: Project }) {
 
         <section className="mx-auto grid max-w-[1400px] gap-14 px-5 py-24 sm:px-8 lg:grid-cols-12 lg:py-32">
           <div className="lg:col-span-7">
-            <p className="eyebrow reveal text-brick">The brief &amp; the build</p>
+            <p className="eyebrow reveal text-brick">The design brief</p>
             {project.description.map((paragraph, i) => (
               <p
                 key={i}
@@ -85,7 +85,11 @@ export function ProjectPage({ project }: { project: Project }) {
                   </li>
                 ))}
               </ul>
-              <a href="#quote" className="btn-ink mt-10 w-full">
+              <p className="mt-8 text-sm text-ink/60">
+                Illustrative design concept by {site.name}. Not a completed
+                project.
+              </p>
+              <a href="#quote" className="btn-ink mt-6 w-full">
                 Plan a project like this
               </a>
             </div>
@@ -98,7 +102,7 @@ export function ProjectPage({ project }: { project: Project }) {
             params={{ projectId: next.slug }}
             className="group grid items-center gap-8 border-y border-ink/15 py-10 md:grid-cols-12"
           >
-            <span className="eyebrow text-concrete md:col-span-2">Next project</span>
+            <span className="eyebrow text-concrete md:col-span-2">Next concept</span>
             <span className="display text-4xl transition-colors group-hover:text-brick md:col-span-6 lg:text-6xl">
               {next.name}
             </span>

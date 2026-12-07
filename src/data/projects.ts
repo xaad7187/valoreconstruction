@@ -6,7 +6,6 @@ export interface Project {
   location: string
   category: string
   serviceId: ServiceId
-  year: string
   plot: string
   coveredArea: string
   duration: string
@@ -18,17 +17,18 @@ export interface Project {
 }
 
 /**
- * Portfolio entries. Replace with Valoré's own completed projects and site
- * photography as they become available.
+ * Design concepts. Valoré is a new company and these are illustrative designs,
+ * not completed projects. Replace each entry with a real project (and real
+ * site photography) as work is completed, and remove the "concept" wording
+ * then.
  */
 const projects: Array<Project> = [
   {
     slug: 'dha-phase-6-residence',
     name: 'The Brick Jaali House',
     location: 'DHA Phase 6, Lahore',
-    category: 'Turnkey residence',
+    category: 'Turnkey residence concept',
     serviceId: 'new-home',
-    year: '2025',
     plot: '1 Kanal',
     coveredArea: '7,400 sq ft',
     duration: '16 months',
@@ -36,25 +36,24 @@ const projects: Array<Project> = [
     imageAlt:
       'Contemporary three-storey house at dusk with a red brick lattice wall, white plaster volumes and glowing windows',
     summary:
-      'A corner-plot family home where a hand-laid brick jaali screens the stairwell from the afternoon sun.',
+      'A design concept for a corner-plot family home where a brick jaali screens the stairwell from the afternoon sun.',
     description: [
-      'The family wanted a modern house that still felt rooted in Lahore. We built the main volumes in white plaster and wrapped the stair core in a perforated wall of handmade Lahori brick, laid in a pattern that filters the western sun and glows at night.',
-      'Double-height glazing opens the living room onto a lawn bordered by a low stone-clad boundary wall. The roof terrace is shaded by a steel-framed canopy so it stays usable through the summer.',
+      'The brief: a modern house that still feels rooted in Lahore. The concept sets the main volumes in white plaster and wraps the stair core in a perforated wall of Lahori brick, laid in a pattern that filters the western sun and glows at night.',
+      'Double-height glazing opens the living room onto a lawn bordered by a low stone-clad boundary wall. The roof terrace is shaded by a steel-framed canopy so it stays usable through the summer. This is an illustrative design, not a completed project.',
     ],
     highlights: [
-      'Hand-laid brick jaali, 3 storeys tall',
+      'Brick jaali, 3 storeys tall',
       'Full basement with waterproofing membrane',
       'Steel-framed roof canopy',
-      'Approved by DHA with no revisions',
+      'Designed to meet DHA map-approval requirements',
     ],
   },
   {
     slug: 'gulberg-office-plaza',
     name: 'Boulevard Office Plaza',
     location: 'Gulberg III, Lahore',
-    category: 'Commercial building',
+    category: 'Commercial building concept',
     serviceId: 'commercial',
-    year: '2024',
     plot: '4 Kanal',
     coveredArea: '62,000 sq ft',
     duration: '22 months',
@@ -62,25 +61,24 @@ const projects: Array<Project> = [
     imageAlt:
       'Seven-storey office building with a glass curtain wall and terracotta vertical fins on a tree-lined Lahore boulevard',
     summary:
-      'Seven floors of offices behind a glass curtain wall shaded by terracotta fins.',
+      'A design concept: seven floors of offices behind a glass curtain wall shaded by terracotta fins.',
     description: [
-      'Built for a developer on one of Gulberg’s busiest boulevards, the plaza needed column-free floor plates for flexible leasing and a façade that would keep cooling loads down.',
-      'We engineered a post-tensioned slab system and clad the building in vertical terracotta fins spaced to cut direct sun on the south and west faces, while keeping clear views of the street.',
+      'The brief: a plaza on one of Gulberg’s busiest boulevards, with column-free floor plates for flexible leasing and a façade that keeps cooling loads down.',
+      'The concept uses a post-tensioned slab system and vertical terracotta fins spaced to cut direct sun on the south and west faces, while keeping clear views of the street. This is an illustrative design, not a completed project.',
     ],
     highlights: [
       'Post-tensioned slabs for open floor plates',
       'Terracotta fin sun-shading',
       'Two basement parking levels',
-      'Handed over two weeks ahead of programme',
+      'Planned around a fixed construction programme',
     ],
   },
   {
     slug: 'bedian-road-farmhouse',
     name: 'Verandah Farmhouse',
     location: 'Bedian Road, Lahore',
-    category: 'Farmhouse',
+    category: 'Farmhouse concept',
     serviceId: 'new-home',
-    year: '2023',
     plot: '8 Kanal',
     coveredArea: '9,600 sq ft',
     duration: '14 months',
@@ -88,25 +86,24 @@ const projects: Array<Project> = [
     imageAlt:
       'Low red brick and concrete farmhouse with an arched verandah facing a swimming pool and mango trees',
     summary:
-      'A single-storey weekend house built around an existing grove of mango trees.',
+      'A design concept for a single-storey weekend house built around an existing grove of mango trees.',
     description: [
-      'Every mature mango tree on the site was surveyed and kept. The house threads between them as a long, low bar of brick and fair-faced concrete, fronted by a deep arched verandah.',
-      'The pool sits on the cooler north side, and the verandah’s depth was set so the summer sun never reaches the glazing behind it.',
+      'The brief: keep every mature mango tree on the site. The house threads between them as a long, low bar of brick and fair-faced concrete, fronted by a deep arched verandah.',
+      'The pool sits on the cooler north side, and the verandah’s depth is set so the summer sun does not reach the glazing behind it. This is an illustrative design, not a completed project.',
     ],
     highlights: [
-      'Every existing mango tree retained',
+      'Designed to retain every existing mango tree',
       'Fair-faced concrete and exposed brick',
       'Solar-ready roof and borehole water',
-      'Pool and deck by our in-house team',
+      'Pool and deck designed with the house',
     ],
   },
   {
     slug: 'dha-phase-8-villa',
     name: 'Stone & Teak Villa',
     location: 'DHA Phase 8, Lahore',
-    category: 'Turnkey residence',
+    category: 'Turnkey residence concept',
     serviceId: 'new-home',
-    year: '2024',
     plot: '1 Kanal',
     coveredArea: '6,900 sq ft',
     duration: '15 months',
@@ -114,16 +111,16 @@ const projects: Array<Project> = [
     imageAlt:
       'Two-storey modern house with grey stone cladding, teak wood louvers and a double-height glazed entrance',
     summary:
-      'Grey stone cladding, teak louvers and a double-height entrance on a quiet DHA street.',
+      'A design concept with grey stone cladding, teak louvers and a double-height entrance for a quiet DHA street.',
     description: [
       'A calm, symmetrical elevation in honed grey stone, softened by teak louvers that slide to shade the upper bedrooms.',
-      'Inside, a double-height entrance hall brings light deep into the plan. We managed the design, map approval, structure and finishing as a single contract.',
+      'Inside, a double-height entrance hall brings light deep into the plan. Design, map approval, structure and finishing would be managed as a single contract. This is an illustrative design, not a completed project.',
     ],
     highlights: [
       'Honed grey stone façade',
       'Sliding teak louvers',
       'Design, approval and build under one contract',
-      'Ten-year structural warranty',
+      'Written structural warranty',
     ],
   },
 ]
