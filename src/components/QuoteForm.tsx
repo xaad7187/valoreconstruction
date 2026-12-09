@@ -3,6 +3,16 @@ import { enquiryForm, quoteOptions, services, site, type ServiceId } from '../da
 
 type Status = 'idle' | 'pending' | 'success' | 'error'
 
+const TOTAL_STEPS = 3
+
+/**
+ * Three-step quote form: what do you need → how big is the plot → name and
+ * WhatsApp number. One question per screen keeps it short on a phone.
+ *
+ * Every field of the static Netlify registration (public/__forms.html) is
+ * still submitted: answers that are no longer asked up front (location,
+ * budget, timeline, email, message) go out empty and are covered on the call.
+ */
 export function QuoteForm({
   serviceId,
   onServiceChange,
@@ -17,7 +27,10 @@ export function QuoteForm({
   projectReference?: string
 }) {
   const [status, setStatus] = useState<Status>('idle')
+  const [step, setStep] = useState(1)
+  const [plot, setPlot] = useState('')
   const [firstName, setFirstName] = useState('')
+  const [summary, setSummary] = useState('')
   const submitting = useRef(false)
   const service = services.find((item) => item.id === serviceId)
 
@@ -38,7 +51,12 @@ export function QuoteForm({
       })
       if (!response.ok || /\bdata-netlify\s*=/i.test(await response.text()))
         throw new Error('Quote request was not accepted')
-      setFirstName(String(data.get('name') ?? '').trim().split(/\s+/)[0] ?? '')
+      const name = String(data.get('name') ?? '').trim()
+      setFirstName(name.split(/\s+/)[0] ?? '')
+      setSummary(
+        `Hello ${site.name}, I'm ${name}. I need ${service?.title.toLowerCase() ?? 'a quote'}` +
+          `${plot && plot !== 'Not sure yet' ? ` on a ${plot} plot` : ''}. Please send me a quote.`,
+      )
       setStatus('success')
     } catch {
       setStatus('error')
@@ -47,7 +65,14 @@ export function QuoteForm({
     }
   }
 
+  function restart() {
+    setStep(1)
+    setPlot('')
+    setStatus('idle')
+  }
+
   if (status === 'success') {
+    const whatsapp = `${site.contact.whatsappHref}?text=${encodeURIComponent(summary)}`
     return (
       <div role="status" className="flex min-h-[520px] flex-col justify-center">
         <svg viewBox="0 0 64 64" className="h-16 w-16 text-brick" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
@@ -62,13 +87,17 @@ export function QuoteForm({
           reached our estimating team. Expect a call within one working day to
           arrange a site visit.
         </p>
-        <p className="mt-2 text-sm text-concrete">
-          Can’t wait? Call {site.contact.phoneDisplay} or message us on WhatsApp.
+        <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn-brick mt-8 self-start">
+          Message us on WhatsApp now
+          <span aria-hidden="true">→</span>
+        </a>
+        <p className="mt-3 text-sm text-concrete">
+          Or call {site.contact.phoneDisplay}. WhatsApp is the fastest way to reach us.
         </p>
         <button
           type="button"
           className="mt-10 self-start text-sm font-semibold underline decoration-brick underline-offset-4"
-          onClick={() => setStatus('idle')}
+          onClick={restart}
         >
           Send another request
         </button>
@@ -77,6 +106,10 @@ export function QuoteForm({
   }
 
   const locked = status === 'pending'
+  const choice = (selected: boolean) =>
+    `w-full rounded-full border px-6 py-4 text-left text-base font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brick ${
+      selected ? 'border-ink bg-ink text-stone' : 'border-ink/25 hover:border-ink'
+    }`
 
   return (
     <form
@@ -99,148 +132,152 @@ export function QuoteForm({
       />
       <input type="hidden" name="estimate" value={estimate} />
       <input type="hidden" name="project-reference" value={projectReference} />
+      <input type="hidden" name="service" value={serviceId} />
+      <input type="hidden" name="plot-size" value={plot} />
+      <input type="hidden" name="location" value="" />
+      <input type="hidden" name="budget" value="" />
+      <input type="hidden" name="timeline" value="" />
+      <input type="hidden" name="email" value="" />
+      <input type="hidden" name="message" value="" />
       <p hidden>
         <label>
           Leave this empty
           <input name="bot-field" tabIndex={-1} autoComplete="off" />
         </label>
       </p>
-      <fieldset disabled={locked} className="grid gap-x-8 gap-y-7 sm:grid-cols-2 disabled:opacity-60">
-        <legend className="sr-only">Tell us about your project</legend>
-        <div className="sm:col-span-2">
-          <label htmlFor="quote-service" className="field-label">
-            What are we building?
-          </label>
-          <select
-            id="quote-service"
-            name="service"
-            className="field"
-            value={serviceId}
-            onChange={(event) => onServiceChange(event.target.value as ServiceId)}
-            required
-          >
-            {services.map((item) => (
-              <option key={item.id} value={item.id}>
-                {item.title}
-              </option>
-            ))}
-          </select>
+
+      <div className="min-h-[420px]">
+        <p className="eyebrow text-brick">
+          Step {step} of {TOTAL_STEPS}
+        </p>
+        <div
+          className="mt-3 h-1 w-full bg-ink/10"
+          role="progressbar"
+          aria-valuemin={1}
+          aria-valuemax={TOTAL_STEPS}
+          aria-valuenow={step}
+          aria-label="Quote form progress"
+        >
+          <div className="h-full bg-brick transition-all duration-300" style={{ width: `${(step / TOTAL_STEPS) * 100}%` }} />
         </div>
-        <div>
-          <label htmlFor="quote-location" className="field-label">
-            Plot location
-          </label>
-          <select id="quote-location" name="location" className="field" defaultValue="" required>
-            <option value="" disabled>
-              Choose an area
-            </option>
-            {site.areas.map((area) => (
-              <option key={area}>{area}</option>
-            ))}
-            <option>Elsewhere in Lahore</option>
-            <option>Outside Lahore</option>
-          </select>
-        </div>
-        <div>
-          <label htmlFor="quote-plot" className="field-label">
-            Plot size
-          </label>
-          <input
-            id="quote-plot"
-            name="plot-size"
-            className="field"
-            placeholder="e.g. 10 marla, 1 kanal"
-            maxLength={60}
-          />
-        </div>
-        <div>
-          <label htmlFor="quote-budget" className="field-label">
-            Budget
-          </label>
-          <select id="quote-budget" name="budget" className="field" defaultValue="Not sure yet">
-            {quoteOptions.budgets.map((budget) => (
-              <option key={budget}>{budget}</option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label htmlFor="quote-timeline" className="field-label">
-            When would you like to start?
-          </label>
-          <select id="quote-timeline" name="timeline" className="field" defaultValue={quoteOptions.timelines[1]}>
-            {quoteOptions.timelines.map((timeline) => (
-              <option key={timeline}>{timeline}</option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label htmlFor="quote-name" className="field-label">
-            Your name
-          </label>
-          <input id="quote-name" name="name" className="field" autoComplete="name" required maxLength={100} />
-        </div>
-        <div>
-          <label htmlFor="quote-phone" className="field-label">
-            Phone / WhatsApp
-          </label>
-          <input
-            id="quote-phone"
-            name="phone"
-            type="tel"
-            className="field"
-            autoComplete="tel"
-            placeholder="03xx xxxxxxx"
-            required
-            pattern="[0-9 +]{10,20}"
-            title="Digits only, e.g. 0321 1234567 or +92 321 1234567"
-          />
-        </div>
-        <div className="sm:col-span-2">
-          <label htmlFor="quote-email" className="field-label">
-            Email <span className="normal-case tracking-normal">(optional)</span>
-          </label>
-          <input id="quote-email" name="email" type="email" className="field" autoComplete="email" maxLength={254} />
-        </div>
-        <div className="sm:col-span-2">
-          <label htmlFor="quote-message" className="field-label">
-            Anything else we should know?
-          </label>
-          <textarea
-            id="quote-message"
-            name="message"
-            rows={3}
-            maxLength={2000}
-            className="field resize-y"
-            placeholder="Number of storeys, basement, approvals already done, a house you admire…"
-          />
-        </div>
-        {estimate && (
-          <div className="flex items-start justify-between gap-4 border border-dashed border-brick/50 bg-brick/5 px-4 py-3 text-sm sm:col-span-2">
-            <p>
-              <span className="eyebrow block text-brick">Attached estimate</span>
-              <span className="mt-1 block">{estimate}</span>
-            </p>
-            {onClearEstimate && (
-              <button
-                type="button"
-                onClick={onClearEstimate}
-                className="shrink-0 text-xs font-semibold underline underline-offset-4"
-              >
-                Remove
-              </button>
-            )}
-          </div>
+
+        {step === 1 && (
+          <fieldset className="mt-8">
+            <legend className="display text-4xl sm:text-5xl">What do you need?</legend>
+            <div className="mt-8 grid gap-3">
+              {services.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={item.id === serviceId}
+                  className={choice(item.id === serviceId)}
+                  onClick={() => {
+                    onServiceChange(item.id)
+                    setStep(2)
+                  }}
+                >
+                  {item.title}
+                </button>
+              ))}
+            </div>
+          </fieldset>
         )}
-        <div className="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-xs text-concrete">
-            We use these details only to prepare your quote.
-          </p>
-          <button type="submit" className="btn-ink min-w-52">
-            {locked ? 'Sending…' : 'Request my quote'}
-            <span aria-hidden="true">→</span>
-          </button>
-        </div>
-      </fieldset>
+
+        {step === 2 && (
+          <fieldset className="mt-8">
+            <legend className="display text-4xl sm:text-5xl">How big is your plot?</legend>
+            <div className="mt-8 grid gap-3 sm:grid-cols-2">
+              {quoteOptions.plotSizes.map((size) => (
+                <button
+                  key={size}
+                  type="button"
+                  aria-pressed={size === plot}
+                  className={choice(size === plot)}
+                  onClick={() => {
+                    setPlot(size)
+                    setStep(3)
+                  }}
+                >
+                  {size}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => setStep(1)}
+              className="mt-8 text-sm font-semibold underline decoration-brick underline-offset-4"
+            >
+              ← Back
+            </button>
+          </fieldset>
+        )}
+
+        {/* Always mounted (hidden until step 3) so typed details survive a Back
+            and the name/phone fields exist for the Netlify form registration. */}
+        <fieldset hidden={step !== 3} disabled={locked} className="mt-8 disabled:opacity-60">
+            <legend className="display text-4xl sm:text-5xl">Where should we send your quote?</legend>
+            <div className="mt-8 grid gap-7">
+              <div>
+                <label htmlFor="quote-name" className="field-label">
+                  Your name
+                </label>
+                <input id="quote-name" name="name" className="field" autoComplete="name" required maxLength={100} />
+              </div>
+              <div>
+                <label htmlFor="quote-phone" className="field-label">
+                  WhatsApp number
+                </label>
+                <input
+                  id="quote-phone"
+                  name="phone"
+                  type="tel"
+                  inputMode="tel"
+                  className="field"
+                  autoComplete="tel"
+                  placeholder="03xx xxxxxxx"
+                  required
+                  pattern="[0-9 +]{10,20}"
+                  title="Digits only, e.g. 0321 1234567 or +92 321 1234567"
+                />
+              </div>
+              {estimate && (
+                <div className="flex items-start justify-between gap-4 border border-dashed border-brick/50 bg-brick/5 px-4 py-3 text-sm">
+                  <p>
+                    <span className="eyebrow block text-brick">Attached estimate</span>
+                    <span className="mt-1 block">{estimate}</span>
+                  </p>
+                  {onClearEstimate && (
+                    <button
+                      type="button"
+                      onClick={onClearEstimate}
+                      className="shrink-0 text-xs font-semibold underline underline-offset-4"
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
+              )}
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <button
+                  type="button"
+                  onClick={() => setStep(2)}
+                  className="self-start text-sm font-semibold underline decoration-brick underline-offset-4"
+                >
+                  ← Back
+                </button>
+                <button type="submit" className="btn-ink min-w-52">
+                  {locked ? 'Sending…' : 'Get my free quote'}
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+              <p className="text-xs text-concrete">
+                We use these details only to prepare your quote. We’ll ask about
+                location, budget and timing when we call.
+              </p>
+            </div>
+        </fieldset>
+      </div>
+
       <p role="status" className="sr-only">
         {locked ? 'Sending your quote request…' : ''}
       </p>

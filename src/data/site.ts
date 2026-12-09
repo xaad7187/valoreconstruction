@@ -160,6 +160,7 @@ export const estimator = {
 }
 
 export const quoteOptions = {
+  plotSizes: ['5 marla', '10 marla', '1 kanal', '2 kanal or more', 'Not sure yet'],
   budgets: [
     'Under PKR 1.5 crore',
     'PKR 1.5 – 3 crore',
