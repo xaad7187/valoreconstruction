@@ -37,7 +37,6 @@ export function Wordmark({ tone = 'dark' }: { tone?: 'dark' | 'light' }) {
 
 const nav = [
   { href: '/#services', label: 'Services' },
-  { href: '/#work', label: 'Concepts' },
   { href: '/#estimate', label: 'Cost guide' },
   { href: '/#process', label: 'Process' },
   { href: '/#quote', label: 'Contact' },
