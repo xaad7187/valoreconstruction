@@ -10,14 +10,14 @@ export function NotFoundPage() {
         Nothing has been built here <em className="text-clay">yet.</em>
       </h1>
       <p className="mt-6 max-w-md text-stone/65">
-        The page or project you were looking for doesn’t exist or has moved.
+        The page you were looking for doesn’t exist or has moved.
       </p>
       <div className="mt-10 flex flex-wrap gap-4">
         <Link to="/" className="btn-brick">
           Back to home
         </Link>
-        <Link to="/" hash="work" className="btn-ghost-light">
-          See our design concepts
+        <Link to="/" hash="services" className="btn-ghost-light">
+          See our services
         </Link>
       </div>
     </main>

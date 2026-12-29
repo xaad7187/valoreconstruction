@@ -1,6 +1,4 @@
 import { useState, type CSSProperties } from 'react'
-import { Link } from '@tanstack/react-router'
-import projects from '../data/projects'
 import { process, services, site, type ServiceId } from '../data/site'
 import { cdn, srcSet } from '../lib/image'
 import { useReveal } from '../lib/useReveal'
@@ -24,7 +22,6 @@ export function HomePage() {
   const [serviceId, setServiceId] = useState<ServiceId>('new-home')
   const [estimate, setEstimate] = useState('')
   useReveal()
-  const featured = projects[0]
 
   function quoteFor(id: ServiceId) {
     setServiceId(id)
@@ -65,24 +62,6 @@ export function HomePage() {
                 Estimate your build cost
               </a>
             </div>
-          </div>
-
-          <div className="mx-auto hidden w-full max-w-[1400px] justify-end px-8 pb-24 md:flex">
-            <Link
-              to="/projects/$projectId"
-              params={{ projectId: featured.slug }}
-              className="rise group flex max-w-xs items-center gap-5 border-l border-stone/40 pl-5 text-sm"
-              style={{ animationDelay: '900ms' }}
-            >
-              <span>
-                <span className="eyebrow block text-[0.75rem] text-stone/55">Design concept</span>
-                <span className="display mt-1 block text-2xl">{featured.name}</span>
-                <span className="text-stone/60">{featured.location}</span>
-              </span>
-              <span aria-hidden="true" className="text-xl transition-transform group-hover:translate-x-1">
-                →
-              </span>
-            </Link>
           </div>
 
           <div className="relative border-t border-stone/15 bg-brick py-4">
@@ -205,76 +184,12 @@ export function HomePage() {
           </div>
         </section>
 
-        {/* WORK */}
-        <section id="work" aria-labelledby="work-heading" className="scroll-mt-20 mx-auto max-w-[1400px] px-5 py-24 sm:px-8 lg:py-36">
-          <div className="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <SectionLabel index="03">Design concepts</SectionLabel>
-              <h2 id="work-heading" className="display mt-6 text-[clamp(2.6rem,5vw,4.8rem)]">
-                Houses, plazas &amp; <em className="text-brick">farmhouses.</em>
-              </h2>
-            </div>
-            <p className="max-w-sm text-ink/65">
-              Valoré is a new company, building its first projects. These are
-              design concepts that show how we plan and detail a build. Your
-              project could be our first featured completed build.
-            </p>
-          </div>
-
-          <div className="mt-16 grid gap-x-8 gap-y-16 md:grid-cols-12">
-            {projects.map((project, index) => {
-              const layout = [
-                'md:col-span-7',
-                'md:col-span-5 md:mt-40',
-                'md:col-span-5',
-                'md:col-span-7 md:mt-24',
-                'md:col-span-8 md:col-start-3',
-              ][index % 5]
-              const aspect = index === 1 || index === 2 ? 'aspect-[4/5]' : 'aspect-[16/10]'
-              return (
-                <article key={project.slug} className={`reveal ${layout}`} style={delay(`${(index % 2) * 120}ms`)}>
-                  <Link
-                    to="/projects/$projectId"
-                    params={{ projectId: project.slug }}
-                    className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brick"
-                  >
-                    <div className="relative overflow-hidden bg-clay">
-                      <img
-                        src={cdn(project.image, 1000)}
-                        srcSet={srcSet(project.image, [600, 1000, 1400])}
-                        sizes="(min-width: 768px) 55vw, 100vw"
-                        alt={project.imageAlt}
-                        loading="lazy"
-                        className={`${aspect} w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]`}
-                      />
-                      <span className="eyebrow absolute left-4 top-4 bg-stone/90 px-3 py-1.5 text-[0.75rem] text-ink">
-                        {project.category}
-                      </span>
-                    </div>
-                    <div className="mt-5 flex items-start justify-between gap-6">
-                      <div>
-                        <h3 className="display text-3xl transition-colors group-hover:text-brick lg:text-4xl">{project.name}</h3>
-                        <p className="mt-1 text-sm text-ink/60">
-                          {project.location} · {project.plot} · Concept
-                        </p>
-                      </div>
-                      <span aria-hidden="true" className="mt-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink/20 transition group-hover:border-brick group-hover:bg-brick group-hover:text-stone">
-                        →
-                      </span>
-                    </div>
-                  </Link>
-                </article>
-              )
-            })}
-          </div>
-        </section>
-
         {/* ESTIMATOR */}
         <section id="estimate" aria-labelledby="estimate-heading" className="blueprint scroll-mt-20 bg-ink py-24 text-stone lg:py-32">
           <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
             <div className="reveal grid gap-8 lg:grid-cols-12 lg:items-end">
               <div className="lg:col-span-7">
-                <SectionLabel index="04" tone="light">
+                <SectionLabel index="03" tone="light">
                   Cost guide
                 </SectionLabel>
                 <h2 id="estimate-heading" className="display mt-6 text-[clamp(2.6rem,5vw,4.8rem)]">
@@ -296,7 +211,7 @@ export function HomePage() {
         {/* PROCESS */}
         <section id="process" aria-labelledby="process-heading" className="scroll-mt-20 mx-auto max-w-[1400px] px-5 py-24 sm:px-8 lg:py-36">
           <div className="reveal max-w-3xl">
-            <SectionLabel index="05">How we work</SectionLabel>
+            <SectionLabel index="04">How we work</SectionLabel>
             <h2 id="process-heading" className="display mt-6 text-[clamp(2.6rem,5vw,4.8rem)]">
               Five stages. No surprises in between.
             </h2>
@@ -321,7 +236,7 @@ export function HomePage() {
             <aside className="relative overflow-hidden bg-ink-soft px-5 py-20 text-stone sm:px-8 lg:col-span-5 lg:px-12 lg:py-28">
               <div className="jaali pointer-events-none absolute -right-20 bottom-0 h-80 w-80 opacity-25" aria-hidden="true" />
               <div className="relative">
-                <SectionLabel index="06" tone="light">
+                <SectionLabel index="05" tone="light">
                   Start a project
                 </SectionLabel>
                 <h2 id="quote-heading" className="display mt-6 text-[clamp(2.6rem,4.6vw,4.4rem)]">

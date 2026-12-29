@@ -16,16 +16,10 @@
   status = 301
   force = true
 
+# The design-concept pages were removed. Send old links and search results home.
 [[redirects]]
-  from = "/projects"
-  to = "/#work"
-  status = 301
-  force = true
-
-# Trailing-slash project URLs: permanent redirect to the canonical address.
-[[redirects]]
-  from = "/projects/:slug/"
-  to = "/projects/:slug"
+  from = "/projects/*"
+  to = "/"
   status = 301
   force = true
 
